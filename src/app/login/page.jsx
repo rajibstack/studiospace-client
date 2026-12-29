@@ -8,6 +8,16 @@ import { useGoogleLogin } from "@react-oauth/google";
 
 const API_URL = process.env.NEXT_PUBLIC_API_URL || "http://localhost:5000";
 
+const persistAuthSession = (data) => {
+  if (data?.user) {
+    localStorage.setItem("user", JSON.stringify(data.user));
+  }
+  const token = data?.token || data?.accessToken || data?.jwt;
+  if (token) {
+    localStorage.setItem("auth_token", token);
+  }
+};
+
 export default function LoginPage() {
   const [formData, setFormData] = useState({
     email: "",
@@ -41,7 +51,7 @@ export default function LoginPage() {
         throw new Error(data.message || "Login failed!");
       }
 
-      localStorage.setItem("user", JSON.stringify(data.user));
+      persistAuthSession(data);
 
       toast.success("Login successful! Redirecting...");
       setTimeout(() => {
@@ -78,7 +88,7 @@ export default function LoginPage() {
           throw new Error(data.message || "Google login failed!");
         }
 
-        localStorage.setItem("user", JSON.stringify(data.user));
+        persistAuthSession(data);
 
         toast.success("Google login successful! Redirecting...");
         setTimeout(() => {

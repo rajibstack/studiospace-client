@@ -7,6 +7,14 @@ import { toast } from "sonner";
 
 const API_URL = process.env.NEXT_PUBLIC_API_URL || "http://localhost:5000";
 
+const getAuthHeaders = (includeJson = false) => {
+  const token = typeof window !== "undefined" ? localStorage.getItem("auth_token") : null;
+  return {
+    ...(includeJson ? { "Content-Type": "application/json" } : {}),
+    ...(token ? { Authorization: `Bearer ${token}` } : {}),
+  };
+};
+
 export default function AddStudioPage() {
   const { user } = useAuth();
   const [loading, setLoading] = useState(false);
@@ -62,9 +70,7 @@ export default function AddStudioPage() {
 
       const res = await fetch(`${API_URL}/api/studios`, {
         method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
+        headers: getAuthHeaders(true),
         body: JSON.stringify(studioPayload),
         credentials: "include",
       });

@@ -20,6 +20,14 @@ import {
 
 const API_URL = process.env.NEXT_PUBLIC_API_URL || "http://localhost:5000";
 
+const getAuthHeaders = (includeJson = false) => {
+  const token = typeof window !== "undefined" ? localStorage.getItem("auth_token") : null;
+  return {
+    ...(includeJson ? { "Content-Type": "application/json" } : {}),
+    ...(token ? { Authorization: `Bearer ${token}` } : {}),
+  };
+};
+
 function SkeletonCard() {
   return (
     <div className="bg-neutral-900 border border-neutral-800 rounded-2xl p-6 shadow-xl animate-pulse flex flex-col justify-between space-y-4">
@@ -95,6 +103,7 @@ export default function MyBookingsPage() {
 
     fetch(`${API_URL}/api/bookings/my-bookings?email=${user.email}`, {
       credentials: "include",
+      headers: getAuthHeaders(),
     })
       .then((res) => {
         if (!res.ok) throw new Error("Failed to fetch bookings");
@@ -128,6 +137,7 @@ export default function MyBookingsPage() {
       const res = await fetch(`${API_URL}/api/bookings/${id}`, {
         method: "PATCH",
         credentials: "include",
+        headers: getAuthHeaders(),
       });
 
       const data = await res.json();
@@ -146,7 +156,6 @@ export default function MyBookingsPage() {
     }
   };
 
-  // 📄 jsPDF দিয়ে ইনভয়েস ডাউনলোড করার ফাংশন
   const downloadInvoice = (booking) => {
     try {
       const doc = new jsPDF();
@@ -154,10 +163,9 @@ export default function MyBookingsPage() {
         booking.studio?.name || booking.studioTitle || "Studio Session";
       const amount = booking.totalPrice || booking.totalAmount || "0";
 
-      // Header Section
       doc.setFont("helvetica", "bold");
       doc.setFontSize(22);
-      doc.setTextColor(245, 158, 11); // Amber Color
+      doc.setTextColor(245, 158, 11);
       doc.text("StudioSpace", 20, 25);
 
       doc.setFontSize(10);
@@ -170,11 +178,9 @@ export default function MyBookingsPage() {
       doc.setTextColor(0, 0, 0);
       doc.text("BOOKING RECEIPT / INVOICE", 120, 25);
 
-      // Separator Line
       doc.setDrawColor(220, 220, 220);
       doc.line(20, 38, 190, 38);
 
-      // Details Section
       doc.setFontSize(11);
       doc.setFont("helvetica", "normal");
       doc.text(`Invoice ID: ${booking._id}`, 20, 50);
@@ -183,7 +189,6 @@ export default function MyBookingsPage() {
 
       doc.line(20, 74, 190, 74);
 
-      // Table Header
       doc.setFont("helvetica", "bold");
       doc.text("Studio Details", 20, 85);
       doc.text("Booking Info", 120, 85);
@@ -197,12 +202,10 @@ export default function MyBookingsPage() {
 
       doc.line(20, 120, 190, 120);
 
-      // Pricing Section
       doc.setFont("helvetica", "bold");
       doc.setFontSize(14);
       doc.text(`Total Amount Paid: $${amount}`, 120, 135);
 
-      // Footer Section
       doc.setFont("helvetica", "italic");
       doc.setFontSize(10);
       doc.setTextColor(120, 120, 120);
@@ -212,7 +215,6 @@ export default function MyBookingsPage() {
         160
       );
 
-      // Trigger Download
       doc.save(`StudioSpace-Invoice-${booking._id.slice(-6)}.pdf`);
       toast.success("Invoice downloaded successfully!");
     } catch (err) {
@@ -356,7 +358,6 @@ export default function MyBookingsPage() {
                   </div>
                 </div>
 
-                {/* Card Actions Footer */}
                 <div className="mt-6 pt-4 border-t border-neutral-800 flex items-center justify-between gap-2">
                   <button
                     onClick={() => downloadInvoice(booking)}

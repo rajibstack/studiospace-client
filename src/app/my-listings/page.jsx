@@ -6,6 +6,14 @@ import { Edit3, Trash2, MapPin, DollarSign, X } from "lucide-react";
 
 const API_URL = process.env.NEXT_PUBLIC_API_URL || "http://localhost:5000";
 
+const getAuthHeaders = (includeJson = false) => {
+  const token = typeof window !== "undefined" ? localStorage.getItem("auth_token") : null;
+  return {
+    ...(includeJson ? { "Content-Type": "application/json" } : {}),
+    ...(token ? { Authorization: `Bearer ${token}` } : {}),
+  };
+};
+
 export default function MyListingsPage() {
   const [studios, setStudios] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -23,6 +31,7 @@ export default function MyListingsPage() {
     try {
       const res = await fetch(`${API_URL}/api/studios/my-listings`, {
         credentials: "include",
+        headers: getAuthHeaders(),
       });
 
       const data = await res.json();
@@ -54,6 +63,7 @@ export default function MyListingsPage() {
       const res = await fetch(`${API_URL}/api/studios/${id}`, {
         method: "DELETE",
         credentials: "include",
+        headers: getAuthHeaders(),
       });
 
       const data = await res.json();
@@ -90,9 +100,7 @@ export default function MyListingsPage() {
     try {
       const res = await fetch(`${API_URL}/api/studios/${id}`, {
         method: "PUT",
-        headers: {
-          "Content-Type": "application/json",
-        },
+        headers: getAuthHeaders(true),
         body: JSON.stringify(editFormData),
         credentials: "include",
       });
@@ -189,7 +197,6 @@ export default function MyListingsPage() {
           </div>
         )}
 
-        {/* Edit Modal */}
         {editingStudio && (
           <div className="fixed inset-0 z-50 bg-black/70 backdrop-blur-sm flex items-center justify-center p-4">
             <div className="bg-neutral-900 border border-neutral-800 rounded-2xl w-full max-w-lg p-6 relative max-h-[90vh] overflow-y-auto">

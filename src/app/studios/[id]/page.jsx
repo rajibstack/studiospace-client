@@ -19,14 +19,12 @@ const API_URL = process.env.NEXT_PUBLIC_API_URL || "http://localhost:5000";
 function StudioDetailsSkeleton() {
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 animate-pulse">
-      {/* Header Info Skeleton */}
       <div className="mb-6 space-y-3">
         <div className="w-24 h-6 bg-neutral-800 rounded-full" />
         <div className="w-3/4 sm:w-1/2 h-10 bg-neutral-800 rounded-xl" />
         <div className="w-48 h-4 bg-neutral-800 rounded-md" />
       </div>
 
-      {/* Gallery Skeleton */}
       <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-10">
         <div className="md:col-span-2 h-[350px] sm:h-[450px] bg-neutral-800 rounded-2xl" />
         <div className="grid grid-cols-2 md:grid-cols-1 gap-4 h-[350px] sm:h-[450px]">
@@ -35,7 +33,6 @@ function StudioDetailsSkeleton() {
         </div>
       </div>
 
-      {/* Main Content & Sidebar Skeleton */}
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-10">
         <div className="lg:col-span-2 space-y-8">
           <div className="bg-neutral-900 border border-neutral-800 rounded-2xl p-6 space-y-4">
@@ -130,12 +127,16 @@ function StudioDetailContent() {
       status: "Pending",
     };
 
+    const token =
+      typeof window !== "undefined" ? localStorage.getItem("auth_token") : null;
+
     setSubmitting(true);
     try {
       const res = await fetch(`${API_URL}/api/bookings`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
+          ...(token ? { Authorization: `Bearer ${token}` } : {}),
         },
         body: JSON.stringify(bookingData),
         credentials: "include",
@@ -181,7 +182,6 @@ function StudioDetailContent() {
 
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 text-white">
-      {/* Header Info */}
       <div className="mb-6">
         <span className="text-xs font-semibold text-amber-500 uppercase px-3 py-1 bg-neutral-900 border border-neutral-800 rounded-full">
           {studio.category || "Studio"}
@@ -199,7 +199,6 @@ function StudioDetailContent() {
         </p>
       </div>
 
-      {/* Gallery / Image Section */}
       <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-10">
         <div className="md:col-span-2 h-[350px] sm:h-[450px] rounded-2xl overflow-hidden border border-neutral-800">
           <img
@@ -237,10 +236,8 @@ function StudioDetailContent() {
         </div>
       </div>
 
-      {/* Main Content & Booking Card */}
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-10">
         <div className="lg:col-span-2 space-y-8">
-          {/* Overview */}
           <div className="bg-neutral-900 border border-neutral-800 rounded-2xl p-6">
             <h2 className="text-xl font-bold mb-4">About This Space</h2>
             <p className="text-neutral-300 leading-relaxed text-sm sm:text-base">
@@ -248,7 +245,6 @@ function StudioDetailContent() {
             </p>
           </div>
 
-          {/* Specifications */}
           <div className="bg-neutral-900 border border-neutral-800 rounded-2xl p-6">
             <h2 className="text-xl font-bold mb-4">Studio Specifications</h2>
             <div className="grid grid-cols-2 sm:grid-cols-3 gap-4 text-sm">
@@ -282,7 +278,6 @@ function StudioDetailContent() {
             </div>
           </div>
 
-          {/* Amenities */}
           {studio.amenities && studio.amenities.length > 0 && (
             <div className="bg-neutral-900 border border-neutral-800 rounded-2xl p-6">
               <h2 className="text-xl font-bold mb-4">Amenities & Equipment</h2>
@@ -300,7 +295,6 @@ function StudioDetailContent() {
             </div>
           )}
 
-          {/* Host Details */}
           <div className="bg-neutral-900 border border-neutral-800 rounded-2xl p-6 flex items-center gap-4">
             <div className="w-14 h-14 rounded-full overflow-hidden bg-neutral-800 flex items-center justify-center text-amber-500 font-bold text-xl border border-neutral-700 flex-shrink-0">
               {hostPhoto ? (
@@ -323,7 +317,6 @@ function StudioDetailContent() {
           </div>
         </div>
 
-        {/* Booking Sidebar Box */}
         <div>
           <div className="bg-neutral-900 border border-neutral-800 rounded-2xl p-6 sticky top-6 shadow-2xl">
             <div className="flex items-center justify-between mb-6">
@@ -364,7 +357,6 @@ function StudioDetailContent() {
         </div>
       </div>
 
-      {/* Booking Modal */}
       {isModalOpen && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 backdrop-blur-sm p-4">
           <div className="bg-neutral-900 border border-neutral-800 rounded-2xl w-full max-w-md p-6 relative">
