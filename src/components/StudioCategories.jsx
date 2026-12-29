@@ -40,8 +40,12 @@ export default function StudioCategories() {
   return (
     <section className="py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
       <div className="text-center mb-12">
-        <h2 className="text-3xl font-bold text-white mb-3">Browse by Studio Categories</h2>
-        <p className="text-neutral-400">Find the ideal space tailored for your specific creative production needs.</p>
+        <h2 className="text-3xl font-bold text-neutral-900 dark:text-white mb-3">
+          Browse by Studio Categories
+        </h2>
+        <p className="text-neutral-600 dark:text-neutral-400">
+          Find the ideal space tailored for your specific creative production needs.
+        </p>
       </div>
       <div className="grid grid-cols-2 md:grid-cols-5 gap-6">
         {categories.map((cat) => {
@@ -50,18 +54,22 @@ export default function StudioCategories() {
             <Link
               key={cat.name}
               href={`/studios?category=${encodeURIComponent(cat.name)}`}
-              className="group relative bg-neutral-900 border border-neutral-800 rounded-2xl overflow-hidden p-6 flex flex-col items-center text-center hover:border-amber-500/50 transition-all duration-300 hover:shadow-xl hover:shadow-amber-500/5"
+              className="group relative bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 rounded-2xl overflow-hidden p-6 flex flex-col items-center text-center hover:border-amber-500/50 transition-all duration-300 shadow-sm dark:shadow-none hover:shadow-xl hover:shadow-amber-500/10"
             >
-              <div 
-                className="absolute inset-0 bg-cover bg-center opacity-20 group-hover:scale-110 transition-transform duration-500" 
+              <div
+                className="absolute inset-0 bg-cover bg-center opacity-15 dark:opacity-20 group-hover:scale-110 transition-transform duration-500"
                 style={{ backgroundImage: `url(${cat.image})` }}
-              ></div>
-              <div className="absolute inset-0 bg-gradient-to-t from-neutral-950 via-neutral-950/80 to-transparent"></div>
-              <div className="relative z-10 p-3 bg-amber-500/10 text-amber-400 rounded-xl mb-4 group-hover:bg-amber-500 group-hover:text-black transition-colors">
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-white via-white/85 to-white/40 dark:from-neutral-950 dark:via-neutral-950/80 dark:to-transparent" />
+              <div className="relative z-10 p-3 bg-amber-500/15 dark:bg-amber-500/10 text-amber-600 dark:text-amber-400 rounded-xl mb-4 group-hover:bg-amber-500 group-hover:text-neutral-950 dark:group-hover:text-black transition-colors">
                 <IconComponent className="w-6 h-6" />
               </div>
-              <h3 className="relative z-10 text-white font-semibold mb-1">{cat.name}</h3>
-              <p className="relative z-10 text-xs text-neutral-400">{cat.count}</p>
+              <h3 className="relative z-10 text-neutral-900 dark:text-white font-semibold mb-1">
+                {cat.name}
+              </h3>
+              <p className="relative z-10 text-xs text-neutral-600 dark:text-neutral-400">
+                {cat.count}
+              </p>
             </Link>
           );
         })}

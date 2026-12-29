@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { MapPin, Heart, ArrowRight, Check } from "lucide-react";
+import { MapPin, Heart, ArrowRight } from "lucide-react";
 import { useAuth } from "@/context/AuthContext";
 
 const API_URL = process.env.NEXT_PUBLIC_API_URL || "http://localhost:5000";
@@ -18,12 +18,12 @@ const showGlobalToast = (message) => {
   }
 
   const toastEl = document.createElement("div");
-  toastEl.className = "pointer-events-auto flex items-center gap-3 bg-amber-500 text-black font-semibold px-5 py-3 rounded-xl shadow-2xl transition-all transform translate-y-[-20px] opacity-0 duration-300 border border-amber-400";
+  toastEl.className = "pointer-events-auto flex items-center gap-3 bg-amber-500 text-neutral-950 font-semibold px-5 py-3 rounded-xl shadow-2xl transition-all transform translate-y-[-20px] opacity-0 duration-300 border border-amber-400";
   toastEl.innerHTML = `
-    <div class="w-5 h-5 rounded-full bg-black text-amber-400 flex items-center justify-center text-xs">✓</div>
+    <div class="w-5 h-5 rounded-full bg-neutral-950 text-amber-400 flex items-center justify-center text-xs">✓</div>
     <span>${message}</span>
   `;
-  
+
   existingContainer.appendChild(toastEl);
 
   setTimeout(() => {
@@ -47,9 +47,13 @@ export default function StudioCard({ studio, isSavedInitially = false, onWishlis
   const studioTitle = studio.title || studio.name || "Creative Studio";
   const studioPrice = studio.price ?? studio.pricePerHour ?? 0;
   const studioCategory = studio.category || "General Studio";
-  const studioImage = studio.image || studio.imageUrl || "https://images.unsplash.com/photo-1598488035139-bdbb2231ce04?w=800&auto=format&fit=crop&q=80";
+  const studioImage =
+    studio.image ||
+    studio.imageUrl ||
+    "https://images.unsplash.com/photo-1598488035139-bdbb2231ce04?w=800&auto=format&fit=crop&q=80";
   const studioLocation = studio.location || "Location unavailable";
-  const studioOverview = studio.overview || studio.description || "Explore professional studio facilities.";
+  const studioOverview =
+    studio.overview || studio.description || "Explore professional studio facilities.";
 
   const handleWishlistClick = async (e) => {
     e.preventDefault();
@@ -71,9 +75,10 @@ export default function StudioCard({ studio, isSavedInitially = false, onWishlis
       const data = await res.json();
       if (data.success) {
         setIsSaved(data.saved);
-        
-        // 👈 Triggering the exact global toast shown in your screenshot
-        const msg = data.saved ? "Added to wishlist successfully!" : "Removed from wishlist successfully!";
+
+        const msg = data.saved
+          ? "Added to wishlist successfully!"
+          : "Removed from wishlist successfully!";
         showGlobalToast(msg);
 
         if (onWishlistToggle) {
@@ -88,7 +93,7 @@ export default function StudioCard({ studio, isSavedInitially = false, onWishlis
   };
 
   return (
-    <div className="bg-neutral-900 border border-neutral-800 rounded-2xl overflow-hidden shadow-xl flex flex-col justify-between group">
+    <div className="bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 rounded-2xl overflow-hidden shadow-md dark:shadow-xl flex flex-col justify-between group transition-colors">
       <div>
         <div className="relative h-56 overflow-hidden">
           <img
@@ -96,22 +101,24 @@ export default function StudioCard({ studio, isSavedInitially = false, onWishlis
             alt={studioTitle}
             className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
           />
-          <div className="absolute top-3 left-3 bg-neutral-950/80 backdrop-blur-md px-3 py-1 rounded-full text-xs font-semibold text-amber-400 border border-neutral-800 uppercase">
+          <div className="absolute top-3 left-3 bg-white/90 dark:bg-neutral-950/80 backdrop-blur-md px-3 py-1 rounded-full text-xs font-semibold text-amber-600 dark:text-amber-400 border border-neutral-200 dark:border-neutral-800 uppercase">
             {studioCategory}
           </div>
           <div className="absolute top-3 right-3 flex items-center gap-2">
-            <div className="bg-neutral-950/80 backdrop-blur-md px-3 py-1 rounded-full text-xs font-semibold text-amber-400 border border-neutral-800">
+            <div className="bg-white/90 dark:bg-neutral-950/80 backdrop-blur-md px-3 py-1 rounded-full text-xs font-semibold text-amber-600 dark:text-amber-400 border border-neutral-200 dark:border-neutral-800">
               ${studioPrice} / hr
             </div>
             <button
               onClick={handleWishlistClick}
               disabled={loading}
-              className="p-2 rounded-full bg-neutral-950/80 backdrop-blur-md border border-neutral-800 text-neutral-300 hover:text-rose-500 transition-colors cursor-pointer"
+              className="p-2 rounded-full bg-white/90 dark:bg-neutral-950/80 backdrop-blur-md border border-neutral-200 dark:border-neutral-800 text-neutral-700 dark:text-neutral-300 hover:text-rose-500 transition-colors cursor-pointer"
               aria-label="Save Studio"
             >
               <Heart
                 className={`w-4 h-4 ${
-                  isSaved ? "fill-rose-500 text-rose-500" : "text-white"
+                  isSaved
+                    ? "fill-rose-500 text-rose-500"
+                    : "text-neutral-700 dark:text-white"
                 }`}
               />
             </button>
@@ -119,14 +126,14 @@ export default function StudioCard({ studio, isSavedInitially = false, onWishlis
         </div>
 
         <div className="p-6">
-          <h3 className="text-xl font-bold text-white mb-2 line-clamp-1">
+          <h3 className="text-xl font-bold text-neutral-900 dark:text-white mb-2 line-clamp-1">
             {studioTitle}
           </h3>
-          <p className="flex items-center gap-1.5 text-sm text-neutral-400 mb-3">
-            <MapPin className="w-4 h-4 text-amber-500" />
+          <p className="flex items-center gap-1.5 text-sm text-neutral-600 dark:text-neutral-400 mb-3">
+            <MapPin className="w-4 h-4 text-amber-600 dark:text-amber-500" />
             {studioLocation}
           </p>
-          <p className="text-sm text-neutral-300 line-clamp-2">
+          <p className="text-sm text-neutral-600 dark:text-neutral-300 line-clamp-2">
             {studioOverview}
           </p>
         </div>
@@ -135,9 +142,9 @@ export default function StudioCard({ studio, isSavedInitially = false, onWishlis
       <div className="p-6 pt-0">
         <Link
           href={`/studios/${studioId}`}
-          className="w-full flex items-center justify-center gap-2 bg-neutral-800 hover:bg-amber-500 hover:text-black text-white font-medium py-2.5 rounded-xl transition-colors"
+          className="w-full flex items-center justify-center gap-2 bg-neutral-100 dark:bg-neutral-800 hover:bg-amber-500 dark:hover:bg-amber-500 hover:text-neutral-950 dark:hover:text-black text-neutral-900 dark:text-white font-medium py-2.5 rounded-xl transition-colors"
         >
-          View Details & Book <ArrowRight className="w-4 h-4" />
+          View Details &amp; Book <ArrowRight className="w-4 h-4" />
         </Link>
       </div>
     </div>

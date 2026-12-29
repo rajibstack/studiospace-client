@@ -12,7 +12,7 @@ export default function FeaturedStudios() {
 
   useEffect(() => {
     const apiUrl = process.env.NEXT_PUBLIC_API_URL || "http://localhost:5000";
-    
+
     // 1. Fetch Featured Studios
     const fetchFeatured = fetch(`${apiUrl}/api/studios/featured`)
       .then((res) => res.json())
@@ -52,7 +52,11 @@ export default function FeaturedStudios() {
   }, [user]);
 
   if (loading) {
-    return <div className="text-center py-16 text-neutral-400">Loading featured studios...</div>;
+    return (
+      <div className="text-center py-16 text-neutral-600 dark:text-neutral-400">
+        Loading featured studios...
+      </div>
+    );
   }
 
   if (!Array.isArray(studios) || studios.length === 0) {
@@ -63,12 +67,16 @@ export default function FeaturedStudios() {
     <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 w-full">
       <div className="flex justify-between items-end mb-8">
         <div>
-          <h2 className="text-3xl font-bold text-white mb-2">Featured Studios</h2>
-          <p className="text-neutral-400 text-sm">Explore our top-rated and newly added creative spaces.</p>
+          <h2 className="text-3xl font-bold text-neutral-900 dark:text-white mb-2">
+            Featured Studios
+          </h2>
+          <p className="text-neutral-600 dark:text-neutral-400 text-sm">
+            Explore our top-rated and newly added creative spaces.
+          </p>
         </div>
         <a
           href="/studios"
-          className="hidden sm:inline-flex text-amber-400 hover:text-amber-300 text-sm font-semibold transition-colors"
+          className="hidden sm:inline-flex text-amber-600 dark:text-amber-400 hover:text-amber-500 dark:hover:text-amber-300 text-sm font-semibold transition-colors"
         >
           View All Studios &rarr;
         </a>
